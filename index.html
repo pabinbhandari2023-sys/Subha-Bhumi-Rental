@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subha Bhumi Rental - Find Your Perfect Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="logo.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Subha Bhumi Rental Logo" class="logo">
+                <h1>Subha Bhumi Rental</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#favorites" class="nav-link">Favorites</a></li>
+                <li><a href="#admin" class="nav-link">Admin</a></li>
+                <li><button class="btn btn-secondary" id="loginBtn">Login</button></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home/Listings View -->
+        <section id="home" class="view active">
+            <!-- Hero Section with Background -->
+            <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="container">
+                        <h1 class="hero-title">Find Your Dream Home</h1>
+                        <p class="hero-subtitle">Discover the perfect property that matches your lifestyle and budget</p>
+                        <div class="hero-phone">
+                            <p>Call us today: <span class="phone-highlight">+977-9764589177</span></p>
+                        </div>
+                        
+                        <!-- Enhanced Search Section -->
+                        <div class="hero-search">
+                            <div class="search-bar">
+                                <div class="search-input-group">
+                                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.35-4.35"/>
+                                    </svg>
+                                    <input type="text" id="searchInput" placeholder="Search by Property ID..." aria-label="Search properties by ID">
+                                </div>
+                                <button type="button" class="btn btn-primary search-btn" id="searchBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m21 21-4.35-4.35"/>
+                                    </svg>
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="container">
+                <!-- Quick Stats Section -->
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Properties</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Filters Section -->
+                <div class="filters-section">
+                    <h3>Refine Your Search</h3>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="locationFilter">Location:</label>
+                            <div class="input-with-icon">
+                                <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <input type="text" id="locationFilter" placeholder="City, neighborhood...">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="priceMin">Price Range:</label>
+                            <div class="price-inputs">
+                                <div class="input-with-icon">
+                                    <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                    <input type="number" id="priceMin" placeholder="Min" min="0">
+                                </div>
+                                <span class="price-separator">-</span>
+                                <div class="input-with-icon">
+                                    <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                    <input type="number" id="priceMax" placeholder="Max" min="0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="bedroomsFilter">Bedrooms:</label>
+                            <div class="input-with-icon">
+                                <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9,22 9,12 15,12 15,22"/>
+                                </svg>
+                                <select id="bedroomsFilter">
+                                    <option value="">Any</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3+</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="propertyTypeFilter">Property Type:</label>
+                            <div class="input-with-icon">
+                                <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9,22 9,12 15,12 15,22"/>
+                                </svg>
+                                <select id="propertyTypeFilter">
+                                    <option value="">Any</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="house">House</option>
+                                    <option value="land">Land</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sort-controls">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="listings-grid" id="listingsGrid">
+                    <!-- Listings will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Listing Detail View -->
+        <section id="detail" class="view">
+            <div class="container">
+                <button class="btn btn-secondary back-btn" onclick="router.navigate('#home')">
+                    ← Back to Listings
+                </button>
+                <div class="listing-detail" id="listingDetail">
+                    <!-- Listing detail content will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites View -->
+        <section id="favorites" class="view">
+            <div class="container">
+                <h2>Your Favorite Properties</h2>
+                <div class="favorites-grid" id="favoritesGrid">
+                    <!-- Favorites will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="admin" class="view">
+            <div class="container">
+                <h2>Property Management</h2>
+                <div class="admin-controls">
+                    <button class="btn btn-primary" id="addPropertyBtn">Add New Property</button>
+                    <button class="btn btn-secondary" id="reloadDataBtn">Reload Sample Data</button>
+                </div>
+                <div class="admin-properties" id="adminProperties">
+                    <!-- Admin property list will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <button class="modal-close" id="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="demo-note">Demo: Use any email/password to login</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="propertyModalTitle">Add New Property</h3>
+                <button class="modal-close" id="closePropertyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="propertyForm">
+                    <div class="form-group">
+                        <label for="propertyIdInput">Property ID:</label>
+                        <input type="text" id="propertyIdInput" placeholder="Enter unique Property ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyTitle">Title:</label>
+                        <input type="text" id="propertyTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyLocation">Location:</label>
+                        <input type="text" id="propertyLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyPhone">Phone Number:</label>
+                        <input type="tel" id="propertyPhone" placeholder="+977-XXXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyPrice">Monthly Rent ($):</label>
+                        <input type="number" id="propertyPrice" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyBedrooms">Bedrooms:</label>
+                        <select id="propertyBedrooms" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyType">Property Type:</label>
+                        <select id="propertyType" required>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="land">Land</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyDescription">Description:</label>
+                        <textarea id="propertyDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyAmenities">Amenities (comma-separated):</label>
+                        <input type="text" id="propertyAmenities" placeholder="Parking, Gym, Pool...">
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyImages">Property Images:</label>
+                        <div class="image-upload-section">
+                            <input type="file" id="propertyImages" multiple accept="image/*" class="file-input">
+                            <div class="file-input-wrapper">
+                                <button type="button" class="btn btn-secondary file-select-btn" onclick="document.getElementById('propertyImages').click()">
+                                    📁 Choose Images
+                                </button>
+                                <span class="file-info" id="fileInfo">No files selected</span>
+                            </div>
+                            <div class="image-preview" id="imagePreview"></div>
+                            <p class="form-help">You can select multiple images. Supported formats: JPG, PNG, GIF</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="propertyId">
+                    <button type="submit" class="btn btn-primary">Save Property</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Booking</h3>
+                <button class="modal-close" id="closeBookingModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="bookingName">Full Name:</label>
+                        <input type="text" id="bookingName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingEmail">Email:</label>
+                        <input type="email" id="bookingEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingMoveIn">Move-in Date:</label>
+                        <input type="date" id="bookingMoveIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingMessage">Message:</label>
+                        <textarea id="bookingMessage" rows="4" placeholder="Tell us about your interest in this property..."></textarea>
+                    </div>
+                    <input type="hidden" id="bookingPropertyId">
+                    <button type="submit" class="btn btn-primary">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Subha Bhumi Rental. Demo application for educational purposes.</p>
+        </div>
+    </footer>
+
+    <script src="api.js"></script>
+    <script src="router.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
